@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Analysis - LeadReply</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <div class="screen">
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="inbox.html" class="logo" style="color: var(--text-muted);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back
+          </a>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+            <span class="toggle-icon icon-sun">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span class="toggle-icon icon-moon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="screen-content">
+      <div class="container">
+
+        <!-- Email Card -->
+        <div class="email-card animate-fade-in">
+          <div class="email-header">
+            <div class="email-from">
+              <div class="email-avatar">ML</div>
+              <div class="email-sender-info">
+                <span class="email-sender">Maria Lindberg</span>
+                <span class="email-address">maria.lindberg@nordictechsolutions.fi</span>
+              </div>
+            </div>
+            <span class="email-time">2 min ago</span>
+          </div>
+          <div class="email-subject">Request for enterprise security audit quote</div>
+          <div class="email-body">
+            Hi,
+
+I'm the CTO at Nordic Tech Solutions and we're looking for a comprehensive security audit for our SaaS platform. We have around 50,000 daily active users and handle sensitive financial data.
+
+Our budget for this project is approximately €25,000-35,000 and we'd like to complete it before Q2. 
+
+Could you provide a quote and available timeslots for an initial call?
+
+Best regards,
+Maria Lindberg
+CTO, Nordic Tech Solutions
+          </div>
+        </div>
+
+        <!-- Score Display -->
+        <div class="score-display animate-slide-up">
+          <div class="score-circle hot">
+            <span class="score-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path d="M12 22c-4.97 0-9-3.58-9-8 0-3.5 2.55-6.64 4.5-8.5L8 5l3.5-.5L12 2l.5 2.5L16 5l.5.5c1.95 1.86 4.5 5 4.5 8.5 0 4.42-4.03 8-9 8z"/>
+              </svg>
+            </span>
+            <span class="score-label">HOT LEAD</span>
+          </div>
+          <div class="timer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Analyzed in 4.2 seconds
+          </div>
+        </div>
+
+        <!-- Analysis Section -->
+        <div class="card animate-slide-up" style="animation-delay: 0.1s">
+          <h3 class="mb-md">Qualification analysis</h3>
+          
+          <div class="analysis-section">
+            <div class="analysis-item">
+              <span class="analysis-label">
+                <svg class="analysis-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Budget mentioned
+              </span>
+              <span class="analysis-value">
+                <span class="check-yes">€25-35k</span>
+                <svg class="check-yes" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div class="analysis-item">
+              <span class="analysis-label">
+                <svg class="analysis-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Timeline
+              </span>
+              <span class="analysis-value">
+                <span class="check-yes">Before Q2</span>
+                <svg class="check-yes" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div class="analysis-item">
+              <span class="analysis-label">
+                <svg class="analysis-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Decision maker
+              </span>
+              <span class="analysis-value">
+                <span class="check-yes">CTO</span>
+                <svg class="check-yes" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div class="analysis-item">
+              <span class="analysis-label">
+                <svg class="analysis-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Service fit
+              </span>
+              <span class="analysis-value">
+                <span class="check-yes">Perfect match</span>
+                <svg class="check-yes" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div class="analysis-item">
+              <span class="analysis-label">
+                <svg class="analysis-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Company size
+              </span>
+              <span class="analysis-value">
+                <span class="check-yes">50k DAU</span>
+                <svg class="check-yes" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto Reply -->
+        <div class="card animate-slide-up" style="animation-delay: 0.2s">
+          <div class="auto-reply-header">
+            <span class="auto-reply-title">Auto-reply sent</span>
+            <span class="badge badge-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Delivered
+            </span>
+          </div>
+          <div class="auto-reply">
+            <div class="auto-reply-content">Hi Maria,
+
+Thank you for reaching out! A security audit for a SaaS platform handling financial data sounds like exactly what we specialize in.
+
+Based on your requirements (50k DAU, sensitive data, €25-35k budget, Q2 timeline), I'd love to discuss how we can help.
+
+I've included a link below to book a 30-minute discovery call at your convenience.
+
+Looking forward to speaking with you!
+
+Best,
+Alex</div>
+          </div>
+
+          <a href="#" class="calendar-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Calendar link included in email
+          </a>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-lg animate-slide-up" style="animation-delay: 0.3s">
+          <a href="inbox.html" class="btn btn-primary btn-full">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Done - Back to Inbox
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+</body>
+</html>

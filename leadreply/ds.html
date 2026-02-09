@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System - LeadReply</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <style>
+    .ds-section {
+      margin-bottom: var(--space-2xl);
+    }
+    .ds-section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border);
+    }
+    .ds-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .ds-color {
+      width: 80px;
+      text-align: center;
+    }
+    .ds-color-swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-md);
+      margin: 0 auto var(--space-sm);
+      border: 1px solid var(--border);
+    }
+    .ds-color-name {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .ds-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: var(--space-md);
+    }
+    .ds-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .ds-icon-item svg {
+      color: var(--text);
+    }
+    .ds-icon-name {
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="index.html" class="logo">
+            <span class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                <path d="M14.05 2a9 9 0 0 1 8 7.94"></path>
+                <path d="M14.05 6A5 5 0 0 1 18 10"></path>
+              </svg>
+            </span>
+            LeadReply
+          </a>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+            <span class="toggle-icon icon-sun">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span class="toggle-icon icon-moon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="screen-content">
+      <div class="container">
+        <div class="page-header" style="text-align: left; padding: 0; margin-bottom: var(--space-xl);">
+          <h1>Design System</h1>
+          <p>LeadReply UI components and styles</p>
+        </div>
+
+        <!-- Colors -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Colors</h2>
+          <div class="ds-row">
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--accent);"></div>
+              <div class="ds-color-name">Accent<br>Emerald</div>
+            </div>
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--hot);"></div>
+              <div class="ds-color-name">Hot<br>Red</div>
+            </div>
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--warm);"></div>
+              <div class="ds-color-name">Warm<br>Amber</div>
+            </div>
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--cold);"></div>
+              <div class="ds-color-name">Cold<br>Blue</div>
+            </div>
+          </div>
+          <div class="ds-row">
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--bg);"></div>
+              <div class="ds-color-name">Background</div>
+            </div>
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--bg-elevated);"></div>
+              <div class="ds-color-name">Card</div>
+            </div>
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--text);"></div>
+              <div class="ds-color-name">Text</div>
+            </div>
+            <div class="ds-color">
+              <div class="ds-color-swatch" style="background: var(--text-muted);"></div>
+              <div class="ds-color-name">Muted</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Typography</h2>
+          <div class="card">
+            <h1>Heading 1 (1.75rem)</h1>
+            <h2 class="mt-md">Heading 2 (1.25rem)</h2>
+            <h3 class="mt-md">Heading 3 (1rem)</h3>
+            <p class="mt-md">Body text - Regular paragraph with muted color. This is how most content appears.</p>
+            <p class="mt-sm highlight">Highlighted text uses the accent color for emphasis.</p>
+          </div>
+        </section>
+
+        <!-- Buttons -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Buttons</h2>
+          <div class="ds-row">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-ghost">Ghost</button>
+          </div>
+          <div class="ds-row">
+            <button class="btn btn-primary btn-sm">Small Primary</button>
+            <button class="btn btn-secondary btn-sm">Small Secondary</button>
+          </div>
+        </section>
+
+        <!-- Badges -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Badges</h2>
+          <div class="ds-row">
+            <span class="badge badge-hot">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path d="M12 22c-4.97 0-9-3.58-9-8 0-3.5 2.55-6.64 4.5-8.5L8 5l3.5-.5L12 2l.5 2.5L16 5l.5.5c1.95 1.86 4.5 5 4.5 8.5 0 4.42-4.03 8-9 8z"/>
+              </svg>
+              Hot
+            </span>
+            <span class="badge badge-warm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+              </svg>
+              Warm
+            </span>
+            <span class="badge badge-cold">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              Cold
+            </span>
+            <span class="badge badge-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Replied
+            </span>
+          </div>
+        </section>
+
+        <!-- Cards -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Cards</h2>
+          <div class="card mb-md">
+            <div class="card-header">
+              <span class="card-title">Basic Card</span>
+              <span class="card-meta">Meta text</span>
+            </div>
+            <p>Card content goes here. Cards have subtle shadows and rounded corners.</p>
+          </div>
+
+          <div class="email-card">
+            <div class="email-header">
+              <div class="email-from">
+                <div class="email-avatar">JD</div>
+                <div class="email-sender-info">
+                  <span class="email-sender">John Doe</span>
+                  <span class="email-address">john@example.com</span>
+                </div>
+              </div>
+              <span class="email-time">5 min ago</span>
+            </div>
+            <div class="email-subject">Email Card Component</div>
+            <div class="email-body">This is how email previews appear in the inbox and analysis views.</div>
+          </div>
+        </section>
+
+        <!-- Score Circles -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Score Indicators</h2>
+          <div class="ds-row" style="justify-content: space-around;">
+            <div class="score-circle hot" style="width: 80px; height: 80px;">
+              <span style="font-size: 1.5rem;">🔥</span>
+              <span class="score-label" style="font-size: 0.625rem;">HOT</span>
+            </div>
+            <div class="score-circle warm" style="width: 80px; height: 80px;">
+              <span style="font-size: 1.5rem;">☀️</span>
+              <span class="score-label" style="font-size: 0.625rem;">WARM</span>
+            </div>
+            <div class="score-circle cold" style="width: 80px; height: 80px;">
+              <span style="font-size: 1.5rem;">❄️</span>
+              <span class="score-label" style="font-size: 0.625rem;">COLD</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Icons -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Icons (Feather)</h2>
+          <div class="ds-icon-grid">
+            <div class="ds-icon-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span class="ds-icon-name">mail</span>
+            </div>
+            <div class="ds-icon-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-6l-2 3h-4l-2-3H2"></path>
+                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+              </svg>
+              <span class="ds-icon-name">inbox</span>
+            </div>
+            <div class="ds-icon-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="ds-icon-name">check</span>
+            </div>
+            <div class="ds-icon-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span class="ds-icon-name">calendar</span>
+            </div>
+            <div class="ds-icon-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              <span class="ds-icon-name">dollar</span>
+            </div>
+            <div class="ds-icon-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span class="ds-icon-name">clock</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Animations -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Animations</h2>
+          <div class="ds-row">
+            <div class="card" style="flex: 1;">
+              <code>animate-fade-in</code>
+              <p class="text-muted mt-sm">Elements fade in smoothly</p>
+            </div>
+          </div>
+          <div class="ds-row">
+            <div class="card" style="flex: 1;">
+              <code>animate-slide-up</code>
+              <p class="text-muted mt-sm">Elements slide up from below</p>
+            </div>
+          </div>
+          <div class="ds-row">
+            <div class="card" style="flex: 1;">
+              <code>animate-pulse</code>
+              <p class="text-muted mt-sm">Subtle pulsing for loading states</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pages -->
+        <section class="ds-section">
+          <h2 class="ds-section-title">Pages</h2>
+          <div class="lead-list">
+            <a href="index.html" class="lead-item">
+              <div class="lead-company">Landing Page</div>
+              <div class="lead-subject">index.html - Hero, stats, features</div>
+            </a>
+            <a href="inbox.html" class="lead-item">
+              <div class="lead-company">Inbox</div>
+              <div class="lead-subject">inbox.html - Lead list dashboard</div>
+            </a>
+            <a href="analyze.html" class="lead-item">
+              <div class="lead-company">Analysis</div>
+              <div class="lead-subject">analyze.html - Lead qualification view</div>
+            </a>
+            <a href="ds.html" class="lead-item">
+              <div class="lead-company">Design System</div>
+              <div class="lead-subject">ds.html - This page</div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+</body>
+</html>
