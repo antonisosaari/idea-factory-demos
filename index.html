@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoardBrief — AI-assistentti taloyhtiön hallitukselle</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#6366f1;--accent-light:#e0e7ff;--accent-dark:#4f46e5;
+  --bg:#f8fafc;--card:#ffffff;--text:#1a1a2e;--text-muted:#6b7280;
+  --border:#e5e7eb;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;
+  --radius:16px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 10px 25px rgba(0,0,0,.08);
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--text-muted:#94a3b8;
+  --border:#334155;--accent-light:#312e81;
+  --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-lg:0 10px 25px rgba(0,0,0,.4);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;transition:var(--transition);min-height:100vh;padding-bottom:80px}
+a{color:var(--accent);text-decoration:none}
+
+/* Header */
+.header{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px);transition:var(--transition)}
+.header h1{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.header h1 svg{color:var(--accent)}
+.theme-toggle{background:none;border:2px solid var(--border);border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);color:var(--text)}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Container */
+.container{max-width:480px;margin:0 auto;padding:20px 16px}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:20px;margin-bottom:16px;box-shadow:var(--shadow);transition:var(--transition);animation:slideUp .5s ease both}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.card-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);font-weight:600;margin-bottom:8px}
+.card-value{font-size:28px;font-weight:800;color:var(--text)}
+.card-sub{font-size:13px;color:var(--text-muted);margin-top:4px}
+.card-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card-icon.indigo{background:var(--accent-light);color:var(--accent)}
+.card-icon.green{background:#d1fae5;color:#059669}
+.card-icon.amber{background:#fef3c7;color:#d97706}
+.card-icon.red{background:#fee2e2;color:#dc2626}
+[data-theme="dark"] .card-icon.green{background:#064e3b;color:#34d399}
+[data-theme="dark"] .card-icon.amber{background:#78350f;color:#fbbf24}
+[data-theme="dark"] .card-icon.red{background:#7f1d1d;color:#f87171}
+
+/* Stats grid */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+
+/* Badge */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.badge.success{background:#d1fae5;color:#059669}
+.badge.warning{background:#fef3c7;color:#d97706}
+.badge.danger{background:#fee2e2;color:#dc2626}
+.badge.info{background:var(--accent-light);color:var(--accent)}
+[data-theme="dark"] .badge.success{background:#064e3b;color:#34d399}
+[data-theme="dark"] .badge.warning{background:#78350f;color:#fbbf24}
+[data-theme="dark"] .badge.danger{background:#7f1d1d;color:#f87171}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;padding:14px 24px;border-radius:12px;border:none;cursor:pointer;transition:var(--transition);width:100%;font-family:var(--font)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);transform:scale(1.02)}
+.btn-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn-secondary:hover{background:var(--accent-light)}
+.btn-ghost{background:transparent;color:var(--text-muted);padding:10px 16px;font-size:13px}
+.btn-ghost:hover{color:var(--accent)}
+
+/* Lists */
+.list-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:none}
+.list-item .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.list-item .info{flex:1}
+.list-item .title{font-size:14px;font-weight:600}
+.list-item .sub{font-size:12px;color:var(--text-muted)}
+
+/* Textarea */
+.textarea{width:100%;min-height:120px;padding:14px;border:2px solid var(--border);border-radius:12px;font-family:var(--font);font-size:14px;resize:vertical;background:var(--bg);color:var(--text);transition:var(--transition)}
+.textarea:focus{outline:none;border-color:var(--accent)}
+
+/* Typing animation */
+.typing{display:inline-flex;gap:4px;padding:8px 0}
+.typing span{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:bounce .6s infinite alternate}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+
+/* AI output */
+.ai-output{background:var(--accent-light);border-radius:12px;padding:16px;margin-top:12px;font-size:14px;line-height:1.7;animation:fadeIn .5s ease;white-space:pre-line}
+
+/* Progress bar */
+.progress{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;border-radius:3px;transition:width 1s ease}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 env(safe-area-inset-bottom,8px);z-index:100;transition:var(--transition)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;cursor:pointer;transition:var(--transition);color:var(--text-muted);border:none;background:none;font-family:var(--font)}
+.nav-item.active{color:var(--accent)}
+.nav-item svg{width:22px;height:22px}
+.nav-item span{font-size:10px;font-weight:600}
+
+/* Pages */
+.page{display:none;animation:fadeIn .4s ease}
+.page.active{display:block}
+
+/* Section title */
+.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+
+/* Bid comparison */
+.bid-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;transition:var(--transition)}
+.bid-card.recommended{border-color:var(--accent);position:relative}
+.bid-card.recommended::after{content:'AI suosittelee';position:absolute;top:-10px;right:16px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px}
+.bid-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.bid-label{font-size:13px;color:var(--text-muted)}
+.bid-value{font-size:14px;font-weight:600}
+.bid-name{font-size:16px;font-weight:700;margin-bottom:8px}
+
+/* Communication */
+.msg-preview{background:var(--accent-light);border-radius:12px;padding:16px;margin:12px 0;font-size:14px;line-height:1.7}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{to{transform:translateY(-8px)}}
+
+/* Stagger children */
+.card:nth-child(1){animation-delay:.05s}
+.card:nth-child(2){animation-delay:.1s}
+.card:nth-child(3){animation-delay:.15s}
+.card:nth-child(4){animation-delay:.2s}
+.card:nth-child(5){animation-delay:.25s}
+
+/* Highlight text */
+.highlight{color:var(--accent);font-weight:700}
+
+/* Responsive */
+@media(min-width:768px){.container{max-width:560px}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <h1>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    BoardBrief
+  </h1>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Vaihda teema">
+    <svg id="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    <svg id="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</header>
+
+<!-- Dashboard -->
+<div id="page-dashboard" class="page active">
+  <div class="container">
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">As Oy Mäntyrinne — <span class="highlight">Hallituksen työkalu</span></p>
+    
+    <div class="stats">
+      <div class="card">
+        <div class="card-icon indigo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="card-label">Seuraava kokous</div>
+        <div class="card-value" style="font-size:20px">24.2.</div>
+        <div class="card-sub">5 päivää</div>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="card-label">Avoimet asiat</div>
+        <div class="card-value">7</div>
+        <div class="card-sub">3 kiireellistä</div>
+      </div>
+      <div class="card">
+        <div class="card-icon green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="card-label">Kassatilanne</div>
+        <div class="card-value" style="font-size:20px">€42k</div>
+        <div class="card-sub" style="color:var(--success)">+€3.2k/kk</div>
+      </div>
+      <div class="card">
+        <div class="card-icon red">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="card-label">Deadlinet</div>
+        <div class="card-value">2</div>
+        <div class="card-sub">Tilinpäätös 31.3.</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Viimeisimmät tapahtumat
+    </div>
+
+    <div class="card">
+      <div class="list-item">
+        <div class="dot" style="background:var(--accent)"></div>
+        <div class="info">
+          <div class="title">Putkiremonttitarjoukset saapuneet</div>
+          <div class="sub">3 tarjousta — vertailu valmiina</div>
+        </div>
+        <span class="badge info">Uusi</span>
+      </div>
+      <div class="list-item">
+        <div class="dot" style="background:var(--warning)"></div>
+        <div class="info">
+          <div class="title">Vastikemaksuja maksamatta</div>
+          <div class="sub">Asunto B12 — 2 kk myöhässä</div>
+        </div>
+        <span class="badge warning">Huomio</span>
+      </div>
+      <div class="list-item">
+        <div class="dot" style="background:var(--success)"></div>
+        <div class="info">
+          <div class="title">Porraskäytävän valaistus uusittu</div>
+          <div class="sub">Valmis 12.2. — €2 400</div>
+        </div>
+        <span class="badge success">Valmis</span>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      Talousyhteenveto 2026
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <div><div class="card-label">Tulot</div><div style="font-size:18px;font-weight:700">€78 400</div></div>
+        <div style="text-align:right"><div class="card-label">Menot</div><div style="font-size:18px;font-weight:700">€71 200</div></div>
+      </div>
+      <div class="card-label">Budjetin käyttöaste (74%)</div>
+      <div class="progress"><div class="progress-fill" style="width:74%;background:linear-gradient(90deg,var(--accent),var(--accent-dark))"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Meeting Minutes -->
+<div id="page-meeting" class="page">
+  <div class="container">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Kokouspöytäkirja</h2>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px">Syötä muistiinpanot — <span class="highlight">AI generoi pöytäkirjan</span></p>
+
+    <div class="card">
+      <div class="card-label">Kokouksen muistiinpanot</div>
+      <textarea class="textarea" id="meeting-notes" placeholder="Esim: Käsiteltiin putkiremonttitarjoukset. Päätettiin valita Putkiasennus Virtanen Oy. Budjetti 320 000 €. Vastikkeet nousevat 15%. Seuraava kokous 15.3.">Käsiteltiin putkiremonttitarjoukset. Kolme tarjousta saatu. Päätettiin valita Putkiasennus Virtanen Oy (320 000 €). Rahoitetaan 60% lainalla, 40% korjausrahastosta. Vastike nousee 15% huhtikuusta. Parvekelasien pesusta tuli valituksia. Päätetty tilata pesu toukokuulle.</textarea>
+      <button class="btn btn-primary" style="margin-top:16px" onclick="generateMinutes()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Generoi pöytäkirja
+      </button>
+    </div>
+
+    <div id="minutes-output" style="display:none">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px">AI-generoitu pöytäkirja</span>
+        </div>
+        <div id="minutes-text" class="ai-output"></div>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn btn-secondary" style="flex:1;padding:10px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Muokkaa
+          </button>
+          <button class="btn btn-primary" style="flex:1;padding:10px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Lataa PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Repair Projects -->
+<div id="page-repairs" class="page">
+  <div class="container">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Korjaushankkeet</h2>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px">Tarjousvertailu — <span class="highlight">AI analysoi parhaan vaihtoehdon</span></p>
+
+    <div class="bid-card recommended">
+      <div class="bid-name">Putkiasennus Virtanen Oy</div>
+      <div class="bid-row"><span class="bid-label">Hinta</span><span class="bid-value">€320 000</span></div>
+      <div class="bid-row"><span class="bid-label">Takuu</span><span class="bid-value highlight">10 vuotta</span></div>
+      <div class="bid-row"><span class="bid-label">Aikataulu</span><span class="bid-value">14 viikkoa</span></div>
+      <div class="bid-row"><span class="bid-label">Referenssit</span><span class="bid-value">12 taloyhtiötä</span></div>
+      <div class="progress" style="margin-top:12px"><div class="progress-fill" style="width:92%;background:var(--accent)"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">AI-pisteytys: 92/100</div>
+    </div>
+
+    <div class="bid-card">
+      <div class="bid-name">Remontti-Rakennus Oy</div>
+      <div class="bid-row"><span class="bid-label">Hinta</span><span class="bid-value">€295 000</span></div>
+      <div class="bid-row"><span class="bid-label">Takuu</span><span class="bid-value">5 vuotta</span></div>
+      <div class="bid-row"><span class="bid-label">Aikataulu</span><span class="bid-value">18 viikkoa</span></div>
+      <div class="bid-row"><span class="bid-label">Referenssit</span><span class="bid-value">4 taloyhtiötä</span></div>
+      <div class="progress" style="margin-top:12px"><div class="progress-fill" style="width:68%;background:var(--warning)"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">AI-pisteytys: 68/100</div>
+    </div>
+
+    <div class="bid-card">
+      <div class="bid-name">LVI-Expert Finland Oy</div>
+      <div class="bid-row"><span class="bid-label">Hinta</span><span class="bid-value">€348 000</span></div>
+      <div class="bid-row"><span class="bid-label">Takuu</span><span class="bid-value">10 vuotta</span></div>
+      <div class="bid-row"><span class="bid-label">Aikataulu</span><span class="bid-value">12 viikkoa</span></div>
+      <div class="bid-row"><span class="bid-label">Referenssit</span><span class="bid-value">8 taloyhtiötä</span></div>
+      <div class="progress" style="margin-top:12px"><div class="progress-fill" style="width:79%;background:var(--accent)"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">AI-pisteytys: 79/100</div>
+    </div>
+
+    <div class="card" style="background:var(--accent-light);border-color:var(--accent)">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px">AI-analyysi</span>
+      </div>
+      <p style="font-size:14px;line-height:1.7"><strong>Suositus: Putkiasennus Virtanen Oy.</strong> Vaikka hinta on €25k korkeampi kuin halvin, <span class="highlight">10 vuoden takuu</span> ja 12 referenssiä tekevät tästä turvallisimman valinnan. Remontti-Rakennuksen lyhyt takuu ja vähäiset referenssit ovat riskitekijöitä. LVI-Expert on hyvä vaihtoehto mutta €28k kalliimpi ilman merkittävää lisäarvoa.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Communication -->
+<div id="page-comms" class="page">
+  <div class="container">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Asukasviestintä</h2>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px">AI generoi tiedotteet — <span class="highlight">sinä hyväksyt</span></p>
+
+    <div class="card">
+      <div class="card-label">Aihe</div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:12px">Putkiremontti alkaa huhtikuussa</div>
+      
+      <div class="msg-preview">
+Hyvät asukkaat,
+
+Hallitus on valinnut putkiremontin toteuttajaksi Putkiasennus Virtanen Oy:n. Remontti alkaa huhtikuussa 2026 ja kestää arviolta 14 viikkoa.
+
+Remontin aikana:
+- Vesi katkaistaan porraskohtaisesti 1-2 päiväksi
+- Porraskäytävissä suojamuovitukset
+- Asuntoihin tehdään tarkastuskäynti viikolla 13
+
+Vastikkeet nousevat 15% huhtikuusta alkaen kattamaan remontin omarahoitusosuuden.
+
+Infotilaisuus pidetään keskiviikkona 11.3. klo 18 taloyhtiön saunatiloissa.
+
+Ystävällisin terveisin,
+As Oy Mäntyrinteen hallitus
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn btn-secondary" style="flex:1;padding:10px;font-size:13px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Muokkaa
+        </button>
+        <button class="btn btn-primary" style="flex:1;padding:10px;font-size:13px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Lähetä asukkaille
+        </button>
+      </div>
+    </div>
+
+    <div class="section-title">Lähetetyt tiedotteet</div>
+    <div class="card">
+      <div class="list-item">
+        <div class="dot" style="background:var(--success)"></div>
+        <div class="info">
+          <div class="title">Porraskäytävän valaistus uusittu</div>
+          <div class="sub">Lähetetty 12.2. — 34/36 lukenut</div>
+        </div>
+        <span class="badge success">94%</span>
+      </div>
+      <div class="list-item">
+        <div class="dot" style="background:var(--success)"></div>
+        <div class="info">
+          <div class="title">Saunavuorojen muutos</div>
+          <div class="sub">Lähetetty 28.1. — 30/36 lukenut</div>
+        </div>
+        <span class="badge success">83%</span>
+      </div>
+      <div class="list-item">
+        <div class="dot" style="background:var(--success)"></div>
+        <div class="info">
+          <div class="title">Yhtiökokouskutsu 2026</div>
+          <div class="sub">Lähetetty 15.1. — 36/36 lukenut</div>
+        </div>
+        <span class="badge success">100%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Design System -->
+<div id="page-ds" class="page">
+  <div class="container">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:20px">Design System</h2>
+    
+    <div class="section-title">Värit</div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <div style="text-align:center"><div style="width:48px;height:48px;border-radius:12px;background:var(--accent)"></div><div style="font-size:10px;margin-top:4px;color:var(--text-muted)">Accent</div></div>
+        <div style="text-align:center"><div style="width:48px;height:48px;border-radius:12px;background:var(--accent-light);border:1px solid var(--border)"></div><div style="font-size:10px;margin-top:4px;color:var(--text-muted)">Accent Light</div></div>
+        <div style="text-align:center"><div style="width:48px;height:48px;border-radius:12px;background:var(--success)"></div><div style="font-size:10px;margin-top:4px;color:var(--text-muted)">Success</div></div>
+        <div style="text-align:center"><div style="width:48px;height:48px;border-radius:12px;background:var(--warning)"></div><div style="font-size:10px;margin-top:4px;color:var(--text-muted)">Warning</div></div>
+        <div style="text-align:center"><div style="width:48px;height:48px;border-radius:12px;background:var(--danger)"></div><div style="font-size:10px;margin-top:4px;color:var(--text-muted)">Danger</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">Napit</div>
+    <div class="card">
+      <button class="btn btn-primary" style="margin-bottom:8px">Primary Button</button>
+      <button class="btn btn-secondary" style="margin-bottom:8px">Secondary Button</button>
+      <button class="btn btn-ghost">Ghost Button</button>
+    </div>
+
+    <div class="section-title">Badget</div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span class="badge success">Valmis</span>
+        <span class="badge warning">Huomio</span>
+        <span class="badge danger">Kiireellinen</span>
+        <span class="badge info">Uusi</span>
+      </div>
+    </div>
+
+    <div class="section-title">Kortti</div>
+    <div class="card">
+      <div class="card-icon indigo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="card-label">Label</div>
+      <div class="card-value">Arvo</div>
+      <div class="card-sub">Lisätieto</div>
+    </div>
+
+    <div class="section-title">Typografia</div>
+    <div class="card">
+      <div style="font-size:28px;font-weight:800;margin-bottom:8px">Heading (28px/800)</div>
+      <div style="font-size:22px;font-weight:800;margin-bottom:8px">Subheading (22px/800)</div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">Card title (16px/700)</div>
+      <div style="font-size:14px;margin-bottom:8px">Body text (14px/400)</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px">Muted text (13px)</div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);font-weight:600">Label (11px/600/uppercase)</div>
+    </div>
+
+    <div class="section-title">Animaatiot</div>
+    <div class="card">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px">fadeIn, slideUp, hover scale, bounce (loading)</p>
+      <div class="typing"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="navigate('dashboard')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Koti</span>
+  </button>
+  <button class="nav-item" onclick="navigate('meeting')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    <span>Kokous</span>
+  </button>
+  <button class="nav-item" onclick="navigate('repairs')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <span>Hankkeet</span>
+  </button>
+  <button class="nav-item" onclick="navigate('comms')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Viestintä</span>
+  </button>
+  <button class="nav-item" onclick="navigate('ds')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>DS</span>
+  </button>
+</nav>
+
+<script>
+// Theme
+function toggleTheme(){
+  const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;
+  localStorage.setItem('theme',t);
+  document.getElementById('theme-icon-light').style.display=t==='dark'?'none':'block';
+  document.getElementById('theme-icon-dark').style.display=t==='dark'?'block':'none';
+}
+(function(){
+  const saved=localStorage.getItem('theme');
+  if(saved){document.documentElement.dataset.theme=saved;
+    document.getElementById('theme-icon-light').style.display=saved==='dark'?'none':'block';
+    document.getElementById('theme-icon-dark').style.display=saved==='dark'?'block':'none';
+  }
+})();
+
+// Navigation
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  location.hash=page==='dashboard'?'':'/'+page;
+}
+
+// Hash routing
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.replace('#/','').replace('#','');
+  const page=h||'dashboard';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');
+    const idx={dashboard:0,meeting:1,repairs:2,comms:3,ds:4}[page]||0;
+    document.querySelectorAll('.nav-item')[idx]?.classList.add('active');
+  }
+});
+if(location.hash){window.dispatchEvent(new Event('hashchange'))}
+
+// AI Meeting Minutes Generator
+function generateMinutes(){
+  const output=document.getElementById('minutes-output');
+  const textEl=document.getElementById('minutes-text');
+  output.style.display='block';
+  textEl.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+  
+  const minutes=`AS OY MÄNTYRINNE
+HALLITUKSEN KOKOUSPÖYTÄKIRJA
+
+Aika: 19.2.2026 klo 18:00–19:15
+Paikka: Taloyhtiön saunatila
+Läsnä: Matti Virtanen (pj.), Anna Korhonen, Pekka Lahtinen
+
+1. KOKOUKSEN AVAUS
+Puheenjohtaja avasi kokouksen klo 18:00.
+
+2. PUTKIREMONTTI — URAKOITSIJAN VALINTA
+Hallitus käsitteli kolme saapunutta tarjousta. Vertailun perusteella päätettiin yksimielisesti valita Putkiasennus Virtanen Oy hintaan 320 000 €.
+
+Rahoitus:
+• Laina: 192 000 € (60%)
+• Korjausrahasto: 128 000 € (40%)
+
+Vastikevaikutus: Hoitovastike nousee 15% 1.4.2026 alkaen.
+
+3. PARVEKELASIEN PESU
+Asukkaiden palaute parvekelasien likaantumisesta käsitelty. Päätetty tilata pesu toukokuulle 2026. Pyydetään tarjous kahdelta palveluntarjoajalta.
+
+4. SEURAAVA KOKOUS
+Seuraava kokous pidetään 15.3.2026 klo 18:00.
+
+5. KOKOUKSEN PÄÄTTÄMINEN
+Kokous päättyi klo 19:15.
+
+Pöytäkirjan vakuudeksi,
+Matti Virtanen, puheenjohtaja`;
+
+  setTimeout(()=>{
+    textEl.innerHTML='';
+    let i=0;
+    const interval=setInterval(()=>{
+      textEl.textContent+=minutes[i];
+      i++;
+      if(i>=minutes.length){clearInterval(interval)}
+    },8);
+  },1500);
+  
+  output.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
